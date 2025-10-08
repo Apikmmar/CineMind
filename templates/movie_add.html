@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Movie - CineMind</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/movie.css') }}" rel="stylesheet">
+</head>
+<body>
+    <div class="page-header">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="mb-0">
+                        <i class="fas fa-plus-circle me-3"></i>Add New Movie
+                    </h1>
+                    <p class="mb-0 mt-2 opacity-75">Add a new movie to your collection</p>
+                </div>
+                <div class="d-flex gap-2">
+                    <a href="/movies/list" class="btn btn-outline-primary">
+                        <i class="fas fa-list me-2"></i>View Library
+                    </a>
+                    <a href="/" class="btn btn-secondary">
+                        <i class="fas fa-home me-2"></i>Home
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card fade-in">
+                    <div class="card-body">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-film fa-3x text-primary mb-3"></i>
+                            <h4 class="card-title">Movie Details</h4>
+                            <p class="text-muted">Fill in the information below to add your movie</p>
+                        </div>
+                        
+                        <form id="createMovieForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-4">
+                                    <label for="createMovieName" class="form-label">
+                                        <i class="fas fa-video me-2"></i>Movie Title
+                                    </label>
+                                    <input type="text" class="form-control" id="createMovieName" 
+                                           placeholder="Enter movie title" required>
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <label for="createDirector" class="form-label">
+                                        <i class="fas fa-user-tie me-2"></i>Director
+                                    </label>
+                                    <input type="text" class="form-control" id="createDirector" 
+                                           placeholder="Enter director name" required>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-4">
+                                    <label for="createGenre" class="form-label">
+                                        <i class="fas fa-tags me-2"></i>Genre
+                                    </label>
+                                    <select class="form-select" id="createGenre" required>
+                                        <option value="">Choose a genre</option>
+                                        <option value="Action">🎦 Action</option>
+                                        <option value="Adventure">🏝️ Adventure</option>
+                                        <option value="Comedy">😂 Comedy</option>
+                                        <option value="Drama">🎭 Drama</option>
+                                        <option value="Fantasy">✨ Fantasy</option>
+                                        <option value="Horror">👻 Horror</option>
+                                        <option value="Mystery">🕵️ Mystery</option>
+                                        <option value="Romance">❤️ Romance</option>
+                                        <option value="Sci-Fi">🚀 Sci-Fi</option>
+                                        <option value="Thriller">🔪 Thriller</option>
+                                        <option value="Documentary">📹 Documentary</option>
+                                        <option value="Animation">🎨 Animation</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <label for="createReleaseDate" class="form-label">
+                                        <i class="fas fa-calendar-alt me-2"></i>Release Date
+                                    </label>
+                                    <input type="date" class="form-control" id="createReleaseDate" required>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="createDescription" class="form-label">
+                                    <i class="fas fa-align-left me-2"></i>Description
+                                </label>
+                                <textarea class="form-control" id="createDescription" rows="4" 
+                                          placeholder="Enter movie description, plot summary, or your thoughts..." required></textarea>
+                            </div>
+                            
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                                <a href="/movies/list" class="btn btn-outline-secondary me-md-2">
+                                    <i class="fas fa-times me-2"></i>Cancel
+                                </a>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save me-2"></i>Add Movie
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Alert Messages -->
+                <div id="alertContainer" class="mt-4"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/movie.js') }}"></script>
+</body>
+</html>
