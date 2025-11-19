@@ -62,7 +62,7 @@ def get_reviews():
                 movie_id = review.get('movie_id')
                 if movie_id not in reviews_by_movie:
                     reviews_by_movie[movie_id] = {
-                        'movie_name': review.get('movie_name', 'Unknown Movie'),
+                        'movie_name': review.get('movieName', 'Unknown Movie'),
                         'year': review.get('year', 'Unknown'),
                         'reviews': []
                     }

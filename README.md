@@ -15,7 +15,7 @@ A comprehensive movie management system built with Flask and AWS services. CineM
 - **Backend**: Flask (Python)
 - **Database**: AWS DynamoDB
 - **Frontend**: HTML, CSS, JavaScript, Bootstrap 5
-- **Cloud Services**: AWS (DynamoDB, potentially Bedrock for AI features)
+- **Cloud Services**: AWS (DynamoDB, Bedrock)
 - **Deployment**: Gunicorn ready
 
 ## 📋 Prerequisites
@@ -95,6 +95,7 @@ CineMind/
 │   │   ├── getMovieById.py      # Get specific movie
 │   │   └── getMovies.py         # List all movies
 │   └── Review/                  # Review operations
+│       ├── getReviews.py        # Get all reviews with movie data
 │       ├── prompt.py            # AI prompt handling
 │       └── sendReview.py        # Review submission
 ├── sample_data/                 # Sample data scripts
@@ -106,7 +107,9 @@ CineMind/
 │   ├── index.html              # Homepage
 │   ├── movie_add.html          # Add movie form
 │   ├── movie_edit.html         # Edit movie form
-│   └── movie_list.html         # Movie listing
+│   ├── movie_list.html         # Movie listing
+│   ├── review_list.html        # Review listing
+│   └── submit_review.html      # Submit review form
 ├── .env.example                # Environment variables template
 ├── requirements.txt            # Python dependencies
 └── run.py                     # Application entry point
@@ -123,8 +126,9 @@ CineMind/
 - `DELETE /movies/<id>` - Delete movie
 
 ### Reviews
-- `GET /reviews` - Manage reviews
+- `GET /reviews` - Submit review form
 - `POST /reviews` - Submit new review
+- `GET /reviews/list` - View all reviews grouped by movie
 
 ## 🔧 Configuration
 
@@ -136,7 +140,7 @@ CineMind/
 | `AWS_SECRET_ACCESS_KEY` | AWS secret key | Yes |
 | `AWS_REGION` | AWS region | Yes |
 | `MOVIE_DDB_TABLE` | DynamoDB table for movies | Yes |
-| `DYNAMODB_TABLE_NAME` | DynamoDB table for reviews | Yes |
+| `REVIEW_DDB_TABLE` | DynamoDB table for reviews | Yes |
 | `BEDROCK_MODEL_ID` | AWS Bedrock model ID | Optional |
 | `FLASK_ENV` | Flask environment | No |
 | `FLASK_DEBUG` | Enable debug mode | No |
